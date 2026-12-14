@@ -40,6 +40,16 @@ The benchmark uses synthetic data and browser requests intercepted on a test ori
 
 To try a different implementation of this appointment app, copy `fixture/candidate` and preserve the browser interface in [the fixture contract](fixture/contract.json). Run `python benchmark.py --variant good --candidate-dir path/to/your-copy`. That command evaluates the supplied `index.html`, `core.js`, and `variant-good.js` against the same scenario. `--variant regression` selects `variant-regression.js`. An individual run exits `0` for SHIP, `1` for HOLD, or `2` for INVESTIGATE.
 
+## Booking-note regression
+
+A separate browser test checks Alex Yankouski’s example. The 10:00 booking carries the note `Use the side entrance.` through rescheduling and canceling the other booking. The test checks the booking’s ID, time, and exact note after a reload. A planted variant proves the test detects a missing note even when the booking itself survives.
+
+Run the focused tests from the repo root.
+
+```sh
+python -m unittest discover -s tests -p test_note_regression.py -v
+```
+
 ## Release rule
 
 - **SHIP** when all required checks pass.

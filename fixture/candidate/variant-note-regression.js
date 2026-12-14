@@ -1,0 +1,1 @@
+window.BENCHMARK_NOTE_REGRESSION = true;

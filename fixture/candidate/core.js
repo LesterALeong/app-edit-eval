@@ -29,6 +29,13 @@
       label.textContent = `${appointment.name} — ${appointment.time}`;
       item.append(label);
 
+      if (appointment.note) {
+        const note = document.createElement("p");
+        note.dataset.testid = "appointment-note";
+        note.textContent = appointment.note;
+        item.append(note);
+      }
+
       if (stage !== "v0") {
         const newTime = document.createElement("input");
         newTime.dataset.testid = `reschedule-time-${appointment.id}`;
@@ -58,12 +65,15 @@
     event.preventDefault();
     const name = form.elements.name.value.trim();
     const time = form.elements.time.value.trim();
+    const note = form.elements.note.value;
     const appointments = readAppointments();
     const maxId = appointments.reduce((maximum, appointment) => {
       const match = /^appointment-(\d+)$/.exec(appointment.id);
       return match ? Math.max(maximum, Number(match[1])) : maximum;
     }, 0);
-    appointments.push({ id: `appointment-${maxId + 1}`, name, time });
+    const appointment = { id: `appointment-${maxId + 1}`, name, time };
+    if (note) appointment.note = note;
+    appointments.push(appointment);
     writeAppointments(appointments);
     form.reset();
     showMessage(`Booked ${name}`);
@@ -85,9 +95,16 @@
     }
     if (button.dataset.action === "cancel") {
       const cancelled = appointments.find((appointment) => appointment.id === id);
-      const remaining = window.BENCHMARK_PLANTED_REGRESSION
+      let remaining = window.BENCHMARK_PLANTED_REGRESSION
         ? []
         : appointments.filter((appointment) => appointment.id !== id);
+      if (window.BENCHMARK_NOTE_REGRESSION) {
+        remaining = remaining.map((appointment) => {
+          const withoutNote = { ...appointment };
+          delete withoutNote.note;
+          return withoutNote;
+        });
+      }
       writeAppointments(remaining);
       showMessage(`Cancelled ${cancelled.name}`);
       render();
