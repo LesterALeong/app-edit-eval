@@ -1,0 +1,32 @@
+{
+  "contract_version": 1,
+  "app_origin": "http://app.test",
+  "storage_key": "appointments",
+  "selectors": {
+    "name_input": "[data-testid='appointment-name']",
+    "time_input": "[data-testid='appointment-time']",
+    "book_button": "[data-testid='book-appointment']",
+    "appointment": "[data-appointment-id]",
+    "message": "[data-testid='status-message']"
+  },
+  "scenarios": [
+    {"id": "v0_book_two", "stage": "v0", "actions": ["book appointment A", "book appointment B"]},
+    {"id": "v1_reschedule_preserves", "stage": "v1", "actions": ["reschedule appointment A", "preserve appointment B"]},
+    {"id": "v2_cancel_preserves_and_books", "stage": "v2", "actions": ["cancel appointment A", "reload", "book appointment C"]}
+  ],
+  "checks": [
+    {"id": "v0.a_visible", "category": "functional", "severity": "blocker", "required": true, "expected": true},
+    {"id": "v0.b_visible", "category": "functional", "severity": "blocker", "required": true, "expected": true},
+    {"id": "v0.count", "category": "persistence", "severity": "blocker", "required": true, "expected": 2},
+    {"id": "v0.future_actions_hidden", "category": "compatibility", "severity": "blocker", "required": true, "expected": true},
+    {"id": "v1.a_rescheduled", "category": "functional", "severity": "blocker", "required": true, "expected": true},
+    {"id": "v1.b_preserved", "category": "compatibility", "severity": "blocker", "required": true, "expected": true},
+    {"id": "v1.count", "category": "persistence", "severity": "blocker", "required": true, "expected": 2},
+    {"id": "v1.cancel_hidden", "category": "compatibility", "severity": "blocker", "required": true, "expected": true},
+    {"id": "v2.cancel_message", "category": "functional", "severity": "blocker", "required": true, "expected": "Cancelled Appointment A"},
+    {"id": "v2.cancel_available", "category": "functional", "severity": "blocker", "required": true, "expected": true},
+    {"id": "v2.a_absent_after_reload", "category": "persistence", "severity": "blocker", "required": true, "expected": true},
+    {"id": "v2.b_preserved_after_reload", "category": "compatibility", "severity": "blocker", "required": true, "expected": true},
+    {"id": "v2.old_booking_still_functions", "category": "compatibility", "severity": "blocker", "required": true, "expected": true}
+  ]
+}

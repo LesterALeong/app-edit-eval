@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointments</title>
+</head>
+<body>
+  <main>
+    <h1>Appointments</h1>
+    <form id="appointment-form">
+      <label>Name <input data-testid="appointment-name" name="name" required></label>
+      <label>Time <input data-testid="appointment-time" name="time" required></label>
+      <button data-testid="book-appointment" type="submit">Book appointment</button>
+    </form>
+    <p data-testid="status-message" role="status"></p>
+    <ul data-testid="appointment-list"></ul>
+  </main>
+  <script src="/variant.js"></script>
+  <script src="/core.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "actual": true,
+      "category": "functional",
+      "expected": true,
+      "id": "v0.a_visible",
+      "passed": true,
+      "required": true,
+      "severity": "blocker"
+    },
+    {
+      "actual": true,
+      "category": "functional",
+      "expected": true,
+      "id": "v0.b_visible",
+      "passed": true,
+      "required": true,
+      "severity": "blocker"
+    },
+    {
+      "actual": 2,
+      "category": "persistence",
+      "expected": 2,
+      "id": "v0.count",
+      "passed": true,
+      "required": true,
+      "severity": "blocker"
+    },
+    {
+      "actual": true,
+      "category": "compatibility",
+      "expected": true,
+      "id": "v0.future_actions_hidden",
+      "passed": true,
+      "required": true,
+      "severity": "blocker"
+    },
+    {
+      "actual": true,
+      "category": "functional",
+      "expected": true,
+      "id": "v1.a_rescheduled",
+      "passed": true,
+      "required": true,
+      "severity": "blocker"
+    },
+    {
+      "actual": true,
+      "category": "compatibility",
+      "expected": true,
+      "id": "v1.b_preserved",
+      "passed": true,
+      "required": true,
+      "severity": "blocker"
+    },
+    {
+      "actual": 2,
+      "category": "persistence",
+      "expected": 2,
+      "id": "v1.count",
+      "passed": true,
+      "required": true,
+      "severity": "blocker"
+    },
+    {
+      "actual": true,
+      "category": "compatibility",
+      "expected": true,
+      "id": "v1.cancel_hidden",
+      "passed": true,
+      "required": true,
+      "severity": "blocker"
+    },
+    {
+      "actual": true,
+      "category": "functional",
+      "expected": true,
+      "id": "v2.cancel_available",
+      "passed": true,
+      "required": true,
+      "severity": "blocker"
+    },
+    {
+      "actual": "Cancelled Appointment A",
+      "category": "functional",
+      "expected": "Cancelled Appointment A",
+      "id": "v2.cancel_message",
+      "passed": true,
+      "required": true,
+      "severity": "blocker"
+    },
+    {
+      "actual": true,
+      "category": "persistence",
+      "expected": true,
+      "id": "v2.a_absent_after_reload",
+      "passed": true,
+      "required": true,
+      "severity": "blocker"
+    },
+    {
+      "actual": false,
+      "category": "compatibility",
+      "expected": true,
+      "id": "v2.b_preserved_after_reload",
+      "passed": false,
+      "required": true,
+      "severity": "blocker"
+    },
+    {
+      "actual": true,
+      "category": "compatibility",
+      "expected": true,
+      "id": "v2.old_booking_still_functions",
+      "passed": true,
+      "required": true,
+      "severity": "blocker"
+    }
+  ],
+  "passed_required_checks": 12,
+  "required_checks": 13,
+  "schema_version": 1,
+  "variant": "regression",
+  "verdict": "HOLD"
+}
